@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form validation</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- Css block  -->
+    <style>
+        body {
+            font-size: 120%;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        #wrapper {
+            width: 550px;
+            margin: 0 auto;
+        }
+
+        label {
+            width: 200px;
+            float: left;
+            position: relative;
+            top: 12px;
+        }
+
+        input {
+            width: 320px;
+            font-size: 20px;
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .margin {
+            margin-bottom: 11px;
+        }
+
+        #submit {
+            width: 150px;
+            margin-left: 200px;
+        }
+
+        #errors {
+            color: red;
+            font-size: 18px;
+            margin: 15px;
+        }
+
+        #success {
+            color: green;
+            font-size: 18px;
+            margin: 15px;
+        }
+    </style>
+</head>
+<!-- main html block  -->
+<body>
+    <div id="errors"></div>
+    <div id="success"></div>
+
+    <div id="wrapper">
+        <div class="margin">
+            <label for="email">@email :</label>
+            <input type="text" name="email" id="email">
+
+        </div>
+
+        <div class="margin">
+            <label for="phoneno">Phone-number :</label>
+            <input type="text" name="phoneno" id="phoneno">
+        </div>
+
+        <div class="margin">
+            <label for="password">password :</label>
+            <input type="password" name="password" id="password">
+        </div>
+
+        <div class="margin">
+            <label for="confirmpassword">confirm-password :</label>
+            <input type="password" name="confirmpassword" id="confirmpassword">
+        </div>
+        <input type="submit" name="submit" id="submit">
+    </div>
+
+    <!-- jQuery block  -->
+    <script>
+        $("#submit").click(function () {
+            
+            $("#errors").empty();
+            $("#success").empty();
+
+            let errormsg = "";
+            let missing = "";
+
+            function isEmail(email) {
+                var regex = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+                return regex.test(email);
+            }
+
+            if ($("#email").val() == "") {
+                missing += "<p> @email is missing </p>"
+            }
+            if ($("#phoneno").val() == "") {
+                missing += "<p> Phone-number is missing </p>"
+            }
+            if ($("#password").val() == "") {
+                missing += "<p> Password is missing </p>"
+            }
+
+            if (isEmail($("#email").val()) == false) {
+                errormsg += "<p>enter a valid @email</p>";
+            }
+            if ($.isNumeric($("#phoneno").val()) == false) {
+                errormsg += "<p> enter a valid Phone number </p>";
+            }
+            if ($("#password").val() != $("#confirmpassword").val()) {
+                errormsg += "<p> password does not match </p>";
+            }
+
+            if (errormsg == "" && missing == "") {
+                $("#success").html("you successfully registerd");
+            }
+            else {
+                $("#errors").html(errormsg + missing);
+            }
+        })
+    </script>
+
+</body>
+
+</html>

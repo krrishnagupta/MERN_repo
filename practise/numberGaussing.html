@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randome number guseing game</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        body{
+            width: auto;
+            height: 600px;
+            background-color: grey;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        div{
+            width: 450px;
+            height: 180px;
+            border: 1px solid black;
+            background-color: rgb(48, 2, 83);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            border-radius: 20px;
+            box-shadow: 1px 1px 15px rgb(217, 134, 253);
+            color: white;
+        }
+        #input{
+            font-size: 15px;
+            width:50%;
+            height: 18px;
+            padding: 5px;
+            border-style: none;
+            border-radius: 5px;
+        }
+        #btn{
+            width: 100px;
+            height: 25px;
+            padding: 2px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            color: rgb(48, 2, 83);
+            background-color: white;
+            transition: all 1s ease-in ;
+        }
+        #btn:hover{
+            border: 1px solid white;
+            color: white;
+            background-color: rgb(48, 2, 83);
+            scale: 1.02;
+            
+        }
+        p{
+            font-weight: 600;
+        }
+
+    </style>
+</head>
+<body>
+    <div>
+        <h3>Enter the value between 1 to 5</h3>
+        <input id="input" type="text" placeholder="Enter number">
+        <button id="btn">submit</button>
+        <p id="show"></p>
+        <p id="output"></p>
+    </div>
+
+    <script>
+        let value = 0;
+        document.getElementById("btn").onclick = function(){
+            value = document.getElementById("input").value;
+            let ans = Math.floor(Math.random() * 5) + 1;
+            document.getElementById("output").innerHTML = "The random value is: " + ans;
+
+            if(value == ans){
+                document.getElementById("show").innerHTML = "You won😍";
+            }
+            else if(value == 0){
+                document.getElementById("show").innerHTML = "please enter the value";
+            }
+            else{
+                document.getElementById("show").innerHTML = "Try again😓";
+            }
+        }
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery.js"></script>
+    <style>
+        .circle{
+            width: 200px;
+            height: 200px;
+            border: 1px solid black;
+            border-radius: 50%;
+            background-color: aqua;
+        }
+        .squre{
+            width: 200px;
+            height: 200px;
+            border: 1px solid black;
+            background-color: rgb(238, 16, 16);
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>j query practise</h1>
+    <!-- <iframe src="https://upskill.tutedude.com/course/lecture-mernstack" frameborder="0"></iframe> -->
+
+    <div class="circle"></div>
+    <div class="squre"></div>
+    <div class="squre" style="background-color: bisque;"></div>
+
+    <script src="script.js"></script>
+</body>
+<script>
+    // regular expression :-
+        let x = "some random text are text text here";
+        // regex = regular epression 
+        var regex = /Some/i;    // i = it removes the case sensetivness
+        var regex = /text/g;    // g = it allow user to see the occarence of the word  
+        var result = x.match(regex);
+        alert(result);
+</script>
+</html>

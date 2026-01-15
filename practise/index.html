@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main{
+            display: flex;
+            justify-content: space-evenly;
+        }
+        .circle{
+            width: 100px;
+            height: 100px;
+            border: 1px solid black;
+            border-radius: 50%;
+            margin-top: 20px;
+        }
+        #red{
+            background-color: red;
+            
+        }
+        #blue{
+            background-color: blue;
+            position: relative;
+            
+        }
+        #green{
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <!-- <button onclick="alert('the button is clicked')">click me</button> inline javascript -->
+<!-- 
+    <p id="para">javascript </p>
+    <button type="submit" id="btn">click me</button> -->
+    <div class="main">
+        <div id="red" class="circle"></div>
+    <div id="blue" class="circle"></div>
+    <div id="green" class="circle"></div>
+    </div>
+
+    <script>
+
+        //document.getElementById("btn").onclick = function (){
+        //    let para = document.getElementById("para");
+        //    document.getElementById("para").innerHTML = para.innerHTML + "is awsome"; 
+        //}
+
+        //document.getElementById("btn").onclick = function(){
+        //    document.getElementById("para").style.color = "blue";
+        //}
+        document.getElementById("red").onclick = function(){
+            document.getElementById("red").style.display = "none";
+
+        }
+        document.getElementById("blue").onclick = function(){
+            document.getElementById("blue").style.display = "none";
+
+        }
+        document.getElementById("green").onclick = function(){
+            document.getElementById("green").style.display = "none";
+
+        }
+    </script>
+</body>
+</html>
